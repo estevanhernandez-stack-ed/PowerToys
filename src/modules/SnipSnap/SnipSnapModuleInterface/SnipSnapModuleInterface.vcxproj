@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C++ DLL — implements PowertoyModuleIface for SnipSnap, the surface the
+  PowerToys runner discovers + loads to register the module.
+
+  === Build paths ===
+  This project ships in TWO build paths per KTD-8 (dual-track distribution):
+
+    1. Standalone repo (estevanhernandez-stack-ed/SnipSnap, this repo):
+       <interface/powertoy_module_interface.h> isn't present. The
+       SkipModuleInterfaceWhenStandalone target below detects the missing
+       header and short-circuits the build with a friendly Message — the
+       project stays in the solution (so the .sln file is byte-identical
+       between paths) but produces no .dll on this side.
+
+    2. PowerToys-PR path:
+       Item 11 copies this folder byte-identical into a sibling PowerToys
+       checkout. There the header resolves via the PowerToys repo root
+       (..\..\common\interface\powertoy_module_interface.h relative to a
+       /src/modules/ ... layout), and the project compiles for real.
+
+  Mirrors microsoft/PowerToys/src/modules/PowerOCR/PowerOCRModuleInterface/
+  PowerOCRModuleInterface.vcxproj as closely as possible per KTD-3 — the
+  shape (configurations, toolset, package refs, item lists) should be
+  recognizable to a PowerToys reviewer at a glance.
+
+  Per spec.md > Components > SS-3.1.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimumVisualStudioVersion>17.0</MinimumVisualStudioVersion>
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B0000001-0002-0003-0004-000000000007}</ProjectGuid>
+    <RootNamespace>SnipSnapModuleInterface</RootNamespace>
+    <ProjectName>SnipSnapModuleInterface</ProjectName>
+    <!--
+      Spec floor is Win11 22H2 (10.0.22621.0). We compile against
+      10.0.26100.0 because that's the SDK installed on the build host;
+      WindowsTargetPlatformMinVersion enforces 22621.0 as the runtime floor
+      so PowerToys reviewers see a familiar minimum.
+    -->
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.22621.0</WindowsTargetPlatformMinVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+  </PropertyGroup>
+
+  <!--
+    Detect whether the PowerToys interface header is available. When this
+    project lives inside a sibling PowerToys checkout, set PowerToysRepoRoot
+    via -p:PowerToysRepoRoot=<path>; otherwise the standalone repo's CI
+    short-circuits the build via SkipModuleInterfaceBuild = true.
+
+    Default search: $(SolutionDir)..\PowerToys\ (sibling-checkout convention).
+    Item 11's CI sets this explicitly when copying the module into the
+    PowerToys-PR build.
+  -->
+  <PropertyGroup>
+    <!--
+      Detect both layouts:
+      1. Sibling-checkout (standalone-repo dev): $(SolutionDir)..\PowerToys\
+      2. In-fork (PowerToys-PR build path): $(SolutionDir) IS the PowerToys
+         repo root; the header lives at src\modules\interface\.
+      First-found-wins. SkipModuleInterfaceBuild stays true if neither resolves.
+    -->
+    <PowerToysRepoRoot Condition="'$(PowerToysRepoRoot)' == '' And Exists('$(SolutionDir)src\modules\interface\powertoy_module_interface.h')">$(SolutionDir)</PowerToysRepoRoot>
+    <PowerToysRepoRoot Condition="'$(PowerToysRepoRoot)' == ''">$(SolutionDir)..\PowerToys\</PowerToysRepoRoot>
+    <PowerToysInterfaceHeader Condition="Exists('$(PowerToysRepoRoot)src\modules\interface\powertoy_module_interface.h')">$(PowerToysRepoRoot)src\modules\interface\powertoy_module_interface.h</PowerToysInterfaceHeader>
+    <PowerToysInterfaceHeader Condition="'$(PowerToysInterfaceHeader)' == ''">$(PowerToysRepoRoot)src\common\interface\powertoy_module_interface.h</PowerToysInterfaceHeader>
+    <SkipModuleInterfaceBuild Condition="!Exists('$(PowerToysInterfaceHeader)')">true</SkipModuleInterfaceBuild>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <WholeProgramOptimization Condition="'$(Configuration)'=='Release'">true</WholeProgramOptimization>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <ImportGroup Label="ExtensionSettings" />
+
+  <ImportGroup Label="Shared" />
+
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+
+  <PropertyGroup Label="UserMacros" />
+
+  <PropertyGroup>
+    <LinkIncremental Condition="'$(Configuration)'=='Debug'">true</LinkIncremental>
+    <LinkIncremental Condition="'$(Configuration)'=='Release'">false</LinkIncremental>
+    <GenerateManifest>true</GenerateManifest>
+    <CppWinRTGenerateWindowsMetadata>false</CppWinRTGenerateWindowsMetadata>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj /await /permissive- /Zc:twoPhase- /utf-8</AdditionalOptions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Debug'">_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Release'">NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <DisableSpecificWarnings>28204</DisableSpecificWarnings>
+      <AdditionalIncludeDirectories Condition="'$(SkipModuleInterfaceBuild)' != 'true'">$(PowerToysRepoRoot)src;$(PowerToysRepoRoot)src\common;$(PowerToysRepoRoot)src\modules;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>WindowsApp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+
+  <!--
+    Source files. ClCompile + ClInclude items are conditionalized on
+    SkipModuleInterfaceBuild so the standalone-repo build path produces
+    nothing while keeping the project visible in the solution. The
+    SkipModuleInterfaceWhenStandalone target below short-circuits the
+    build by overriding BuildDependsOn.
+  -->
+  <ItemGroup Condition="'$(SkipModuleInterfaceBuild)' != 'true'">
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="trace.h" />
+    <ClInclude Include="SnipSnapConstants.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(SkipModuleInterfaceBuild)' != 'true'">
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="trace.cpp" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(SkipModuleInterfaceBuild)' != 'true'">
+    <ResourceCompile Include="Resources.rc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.props') And '$(SkipModuleInterfaceBuild)' != 'true'" />
+    <Import Project="$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.targets') And '$(SkipModuleInterfaceBuild)' != 'true'" />
+  </ImportGroup>
+
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild" Condition="'$(SkipModuleInterfaceBuild)' != 'true'">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.props')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.props'))" />
+    <Error Condition="!Exists('$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)packages\Microsoft.Windows.CppWinRT.2.0.240405.15\build\native\Microsoft.Windows.CppWinRT.targets'))" />
+  </Target>
+
+  <!--
+    Standalone-repo skip: when <interface/powertoy_module_interface.h>
+    isn't present at $(PowerToysInterfaceHeader), short-circuit the entire
+    Build target. Visual Studio + dotnet build see the project, restore
+    succeeds, but Build is a no-op with a friendly Message. Item 11's
+    PowerToys-PR path passes -p:PowerToysRepoRoot=<sibling-checkout> to
+    flip SkipModuleInterfaceBuild to false and the project compiles.
+
+    Implementation: override the Build target itself rather than fiddling
+    with BuildDependsOn — cleaner skip, no link/clcompile diagnostics
+    leaking through.
+  -->
+  <Target Name="Build" Condition="'$(SkipModuleInterfaceBuild)' == 'true'">
+    <Message Importance="high" Text="SnipSnapModuleInterface skipped — PowerToys interface header not found at $(PowerToysInterfaceHeader). Re-run with -p:PowerToysRepoRoot=&lt;path&gt; to enable the module-host build path." />
+  </Target>
+
+  <Target Name="Rebuild" Condition="'$(SkipModuleInterfaceBuild)' == 'true'" />
+  <Target Name="Clean" Condition="'$(SkipModuleInterfaceBuild)' == 'true'" />
+
+</Project>

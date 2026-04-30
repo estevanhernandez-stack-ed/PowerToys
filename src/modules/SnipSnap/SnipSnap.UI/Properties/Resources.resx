@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="AppTitle" xml:space="preserve">
+    <value>SnipSnap</value>
+  </data>
+  <data name="MainTabs_AutomationName" xml:space="preserve">
+    <value>SnipSnap navigation</value>
+  </data>
+
+  <data name="SettingsTab_Header" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="PerAppOverridesTab_Header" xml:space="preserve">
+    <value>Per-app overrides</value>
+  </data>
+  <data name="PreviewTab_Header" xml:space="preserve">
+    <value>Preview &amp; feedback</value>
+  </data>
+  <data name="TelemetryLogTab_Header" xml:space="preserve">
+    <value>Telemetry log</value>
+  </data>
+
+  <data name="SettingsPage_Heading" xml:space="preserve">
+    <value>General settings</value>
+  </data>
+  <data name="Settings_EnableSnipSnap" xml:space="preserve">
+    <value>Enable SnipSnap</value>
+  </data>
+  <data name="Settings_EnableSnipSnap_HelpText" xml:space="preserve">
+    <value>Master toggle for the capture pipeline. When unchecked, SnipSnap stops watching the screenshots folder and the keyboard hook is unregistered.</value>
+  </data>
+  <data name="Settings_BundleLabel" xml:space="preserve">
+    <value>Redaction bundle</value>
+  </data>
+  <data name="Settings_Bundle_HelpText" xml:space="preserve">
+    <value>Strict redacts the most aggressively; Permissive only flags the unambiguous patterns. Custom is for user-defined rules.</value>
+  </data>
+  <data name="Settings_FilenameTemplateLabel" xml:space="preserve">
+    <value>Filename template</value>
+  </data>
+  <data name="Settings_FilenameTemplate_Hint" xml:space="preserve">
+    <value>e.g. {app} — {title} — {timestamp}.png</value>
+  </data>
+  <data name="Settings_RespectSnippingToolFolder" xml:space="preserve">
+    <value>Respect Snipping Tool's configured save folder</value>
+  </data>
+  <data name="Settings_RespectSnippingToolFolder_HelpText" xml:space="preserve">
+    <value>When enabled, SnipSnap watches whichever folder Snipping Tool is configured to write into.</value>
+  </data>
+  <data name="Settings_InterceptWinShiftS" xml:space="preserve">
+    <value>Intercept Win+Shift+S to capture context</value>
+  </data>
+  <data name="Settings_InterceptWinShiftS_HelpText" xml:space="preserve">
+    <value>Disable this if SnipSnap's keyboard hook is interfering with another tool. SnipSnap will still rename and tag screenshots in degraded mode.</value>
+  </data>
+  <data name="Settings_TelemetryEnabled" xml:space="preserve">
+    <value>Enable local-only telemetry log</value>
+  </data>
+  <data name="Settings_TelemetryEnabled_HelpText" xml:space="preserve">
+    <value>SnipSnap writes a local-only telemetry log so you can audit what it has captured. Nothing is sent off the device.</value>
+  </data>
+  <data name="Settings_StatusRow_AutomationName" xml:space="preserve">
+    <value>Keyboard hook status</value>
+  </data>
+
+  <data name="PerAppOverridesPage_Heading" xml:space="preserve">
+    <value>Per-app overrides</value>
+  </data>
+  <data name="PerAppOverrides_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="PerAppOverrides_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="PerAppOverrides_DataGrid_AutomationName" xml:space="preserve">
+    <value>Per-app overrides list</value>
+  </data>
+  <data name="PerAppOverrides_Column_ProcessName" xml:space="preserve">
+    <value>Process name</value>
+  </data>
+  <data name="PerAppOverrides_Column_WindowClass" xml:space="preserve">
+    <value>Window class (optional)</value>
+  </data>
+  <data name="PerAppOverrides_Column_Kind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+
+  <data name="PreviewPage_Heading" xml:space="preserve">
+    <value>Preview &amp; feedback</value>
+  </data>
+  <data name="PreviewPage_Subheading" xml:space="preserve">
+    <value>The last 10 captures, with originals retained in volatile memory only. Use the per-row buttons to flag over- or under-redaction.</value>
+  </data>
+  <data name="PreviewPage_ListAutomationName" xml:space="preserve">
+    <value>Recent captures with feedback controls</value>
+  </data>
+  <data name="PreviewPage_Column_Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="PreviewPage_Column_Redacted" xml:space="preserve">
+    <value>Redacted</value>
+  </data>
+  <data name="PreviewPage_Column_RulesFired" xml:space="preserve">
+    <value>Rules fired</value>
+  </data>
+  <data name="PreviewPage_Column_Actions" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="PreviewPage_OverRedacted_Button" xml:space="preserve">
+    <value>Over-redacted</value>
+  </data>
+  <data name="PreviewPage_OverRedacted_HelpText" xml:space="preserve">
+    <value>Flags this row as a false positive — the redaction was too aggressive.</value>
+  </data>
+  <data name="PreviewPage_ShouldHaveBeenRedacted_Button" xml:space="preserve">
+    <value>Should have redacted</value>
+  </data>
+  <data name="PreviewPage_ShouldHaveBeenRedacted_HelpText" xml:space="preserve">
+    <value>Flags this row as a false negative — the title still contains PII that should have been redacted.</value>
+  </data>
+  <data name="PreviewPage_TestSurface_Heading" xml:space="preserve">
+    <value>Test redaction</value>
+  </data>
+  <data name="PreviewPage_TestSurface_InputAutomationName" xml:space="preserve">
+    <value>Test redaction input</value>
+  </data>
+  <data name="PreviewPage_TestRedaction_Button" xml:space="preserve">
+    <value>Test redaction now</value>
+  </data>
+  <data name="PreviewPage_TestSurface_OutputLabel" xml:space="preserve">
+    <value>Output:</value>
+  </data>
+  <data name="PreviewPage_TestSurface_RulesFiredLabel" xml:space="preserve">
+    <value>Rules fired:</value>
+  </data>
+
+  <data name="TelemetryLogPage_Heading" xml:space="preserve">
+    <value>Telemetry log</value>
+  </data>
+  <data name="TelemetryLogPage_ClearButton" xml:space="preserve">
+    <value>Clear log</value>
+  </data>
+  <data name="TelemetryLogPage_ListAutomationName" xml:space="preserve">
+    <value>Telemetry log entries</value>
+  </data>
+  <data name="TelemetryLogPage_Column_Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="TelemetryLogPage_Column_Event" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="TelemetryLogPage_Column_Raw" xml:space="preserve">
+    <value>Raw JSON</value>
+  </data>
+
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common_ResetDefaults" xml:space="preserve">
+    <value>Reset to defaults</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+</root>

@@ -989,6 +989,32 @@
     <Project Path="src/modules/ShortcutGuide/ShortcutGuide/ShortcutGuide.vcxproj" Id="2edb3eb4-fa92-4bff-b2d8-566584837231" />
     <Project Path="src/modules/ShortcutGuide/ShortcutGuideModuleInterface/ShortcutGuideModuleInterface.vcxproj" Id="2d604c07-51fc-46bb-9eb7-75aecc7f5e81" />
   </Folder>
+  <Folder Name="/modules/SnipSnap/">
+    <Project Path="src/modules/SnipSnap/SnipSnap.Capture/SnipSnap.Capture.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="src/modules/SnipSnap/SnipSnap.Redaction/SnipSnap.Redaction.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="src/modules/SnipSnap/SnipSnap.Schema/SnipSnap.Schema.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="src/modules/SnipSnap/SnipSnap.UI/SnipSnap.UI.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="src/modules/SnipSnap/SnipSnapKeyboardService/SnipSnapKeyboardService.vcxproj" Id="d879dd3f-43a1-48ac-b8a0-42762b43eb25" />
+    <Project Path="src/modules/SnipSnap/SnipSnapModuleInterface/SnipSnapModuleInterface.vcxproj" Id="3acfb5a6-4139-4ef0-a9a5-7da4757a6d20" />
+  </Folder>
+  <Folder Name="/modules/SnipSnap/Tests/">
+    <Project Path="src/modules/SnipSnap/SnipSnap.UnitTests/SnipSnap.UnitTests.csproj">
+      <Platform Solution="*|ARM64" Project="ARM64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
   <Folder Name="/modules/Workspaces/">
     <Project Path="src/modules/Workspaces/Workspaces.ModuleServices/Workspaces.ModuleServices.csproj">
       <Platform Solution="*|ARM64" Project="ARM64" />

@@ -1,0 +1,19 @@
+<!--
+  SnipSnap module subtree — runs AFTER the root Directory.Build.props.
+
+  Backfills C# language settings that the standalone-repo root sets but
+  PowerToys' root doesn't (because PowerToys doesn't enforce nullable /
+  implicit-usings repo-wide). Keeping these set in the subtree means the
+  csproj files stay byte-identical between the standalone repo and the
+  PowerToys-PR build path (KTD-8: dual-track structural peer paths).
+
+  When this module lands in microsoft/PowerToys upstream, this file gets
+  removed alongside the subtree Directory.Packages.props + Directory.Build.targets.
+-->
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

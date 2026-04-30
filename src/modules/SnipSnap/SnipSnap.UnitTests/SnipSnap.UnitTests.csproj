@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SnipSnap.UnitTests</RootNamespace>
+    <!-- StyleCop is opted out of test projects via the parent Directory.Build.props condition. -->
+    <!-- Test-method naming uses Method_Scenario_Expected which trips CA1707 (underscores). -->
+    <NoWarn>$(NoWarn);CA1707;CA2263;CA1303;CA2007;CA1031;CA1305;CA1310;CA1861;SA1633;SA0001;SA1200</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SnipSnap.Schema\SnipSnap.Schema.csproj" />
+    <ProjectReference Include="..\SnipSnap.Redaction\SnipSnap.Redaction.csproj" />
+    <ProjectReference Include="..\SnipSnap.Capture\SnipSnap.Capture.csproj" />
+    <ProjectReference Include="..\SnipSnap.UI\SnipSnap.UI.csproj" />
+    <!--
+      SnipSnap.Standalone ships only on the standalone (WinGet) path, not the
+      PowerToys-PR path (per spec.md > Components > SS-6.2). The reference
+      below + the SnipSnapStandalone_StructuralCompletion_Tests.cs file are
+      conditionally excluded when the project file is missing.
+    -->
+    <ProjectReference Include="..\SnipSnap.Standalone\SnipSnap.Standalone.csproj"
+                      Condition="Exists('..\SnipSnap.Standalone\SnipSnap.Standalone.csproj')" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!Exists('..\SnipSnap.Standalone\SnipSnap.Standalone.csproj')">
+    <Compile Remove="SnipSnapStandalone_StructuralCompletion_Tests.cs" />
+  </ItemGroup>
+
+</Project>

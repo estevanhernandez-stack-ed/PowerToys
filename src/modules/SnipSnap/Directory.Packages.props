@@ -1,0 +1,20 @@
+<!--
+  SnipSnap module subtree — opts out of PowerToys' Central Package Management
+  by overriding the root Directory.Packages.props with one that disables CPM.
+
+  Why: SnipSnap's .csproj files use inline PackageReference Version="..." (the
+  standalone-repo convention). To stay byte-identical between the standalone
+  repo and the PowerToys-PR build path (KTD-8), the subtree opts out of CPM
+  here. This file is the closest Directory.Packages.props ancestor for any
+  csproj under src/modules/SnipSnap/, so MSBuild stops walking up the tree and
+  ignores the root-level Directory.Packages.props.
+
+  Future-merge path: when this module lands in microsoft/PowerToys upstream,
+  delete this file + the inline Version attributes; the csprojs will then
+  inherit the root CPM pins. Documented in spec.md > Open Issues > OS-8.
+-->
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

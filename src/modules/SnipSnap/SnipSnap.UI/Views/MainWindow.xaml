@@ -1,0 +1,34 @@
+<Window x:Class="SnipSnap.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:p="clr-namespace:SnipSnap.UI.Properties"
+        xmlns:views="clr-namespace:SnipSnap.UI.Views"
+        Title="{x:Static p:Resources.AppTitle}"
+        Width="900" Height="640"
+        MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        AutomationProperties.Name="{x:Static p:Resources.AppTitle}">
+    <DockPanel LastChildFill="True">
+        <TabControl x:Name="MainTabs"
+                    DockPanel.Dock="Top"
+                    Margin="12"
+                    AutomationProperties.Name="{x:Static p:Resources.MainTabs_AutomationName}">
+            <TabItem Header="{x:Static p:Resources.SettingsTab_Header}"
+                     AutomationProperties.Name="{x:Static p:Resources.SettingsTab_Header}">
+                <views:SettingsPage x:Name="SettingsPageHost" />
+            </TabItem>
+            <TabItem Header="{x:Static p:Resources.PerAppOverridesTab_Header}"
+                     AutomationProperties.Name="{x:Static p:Resources.PerAppOverridesTab_Header}">
+                <views:PerAppOverridesPage x:Name="PerAppOverridesPageHost" />
+            </TabItem>
+            <TabItem Header="{x:Static p:Resources.PreviewTab_Header}"
+                     AutomationProperties.Name="{x:Static p:Resources.PreviewTab_Header}">
+                <views:PreviewPage x:Name="PreviewPageHost" />
+            </TabItem>
+            <TabItem Header="{x:Static p:Resources.TelemetryLogTab_Header}"
+                     AutomationProperties.Name="{x:Static p:Resources.TelemetryLogTab_Header}">
+                <views:TelemetryLogPage x:Name="TelemetryLogPageHost" />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

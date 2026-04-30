@@ -1,0 +1,49 @@
+<UserControl x:Class="SnipSnap.UI.Views.TelemetryLogPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="clr-namespace:SnipSnap.UI.Properties"
+             xmlns:vm="clr-namespace:SnipSnap.UI.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:TelemetryLogViewModel}"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <DockPanel LastChildFill="True" Margin="16">
+        <TextBlock DockPanel.Dock="Top"
+                   Text="{x:Static p:Resources.TelemetryLogPage_Heading}"
+                   FontSize="20" FontWeight="SemiBold"
+                   Margin="0,0,0,8"
+                   AutomationProperties.HeadingLevel="Level1" />
+        <TextBlock DockPanel.Dock="Top"
+                   Text="{Binding LogPath}"
+                   Foreground="Gray"
+                   Margin="0,0,0,12" />
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="{x:Static p:Resources.Common_Refresh}"
+                    Command="{Binding RefreshCommand}"
+                    Width="120" Margin="0,0,8,0"
+                    AutomationProperties.Name="{x:Static p:Resources.Common_Refresh}" />
+            <Button Content="{x:Static p:Resources.TelemetryLogPage_ClearButton}"
+                    Command="{Binding ClearCommand}"
+                    Width="160"
+                    AutomationProperties.Name="{x:Static p:Resources.TelemetryLogPage_ClearButton}" />
+        </StackPanel>
+
+        <ListView ItemsSource="{Binding Entries}"
+                  AutomationProperties.Name="{x:Static p:Resources.TelemetryLogPage_ListAutomationName}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{x:Static p:Resources.TelemetryLogPage_Column_Timestamp}"
+                                    DisplayMemberBinding="{Binding Timestamp}"
+                                    Width="220" />
+                    <GridViewColumn Header="{x:Static p:Resources.TelemetryLogPage_Column_Event}"
+                                    DisplayMemberBinding="{Binding EventName}"
+                                    Width="180" />
+                    <GridViewColumn Header="{x:Static p:Resources.TelemetryLogPage_Column_Raw}"
+                                    DisplayMemberBinding="{Binding RawJson}"
+                                    Width="400" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,87 @@
+<UserControl x:Class="SnipSnap.UI.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="clr-namespace:SnipSnap.UI.Properties"
+             xmlns:vm="clr-namespace:SnipSnap.UI.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+            <TextBlock Text="{x:Static p:Resources.SettingsPage_Heading}"
+                       FontSize="20" FontWeight="SemiBold" Margin="0,0,0,16"
+                       AutomationProperties.HeadingLevel="Level1" />
+
+            <!-- Master enable -->
+            <CheckBox Content="{x:Static p:Resources.Settings_EnableSnipSnap}"
+                      IsChecked="{Binding Enabled, Mode=TwoWay}"
+                      Margin="0,4"
+                      AutomationProperties.Name="{x:Static p:Resources.Settings_EnableSnipSnap}"
+                      AutomationProperties.HelpText="{x:Static p:Resources.Settings_EnableSnipSnap_HelpText}" />
+
+            <!-- Bundle picker -->
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,4">
+                <TextBlock Text="{x:Static p:Resources.Settings_BundleLabel}"
+                           VerticalAlignment="Center"
+                           Width="220" />
+                <ComboBox x:Name="BundlePicker"
+                          ItemsSource="{Binding Path=AvailableBundles, Source={x:Static vm:SettingsViewModel.AvailableBundles}}"
+                          SelectedItem="{Binding RedactionBundle, Mode=TwoWay}"
+                          Width="200"
+                          AutomationProperties.Name="{x:Static p:Resources.Settings_BundleLabel}"
+                          AutomationProperties.HelpText="{x:Static p:Resources.Settings_Bundle_HelpText}" />
+            </StackPanel>
+
+            <!-- Filename template -->
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,4">
+                <TextBlock Text="{x:Static p:Resources.Settings_FilenameTemplateLabel}"
+                           VerticalAlignment="Center"
+                           Width="220" />
+                <TextBox Text="{Binding FilenameTemplate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Width="380"
+                         ToolTip="{x:Static p:Resources.Settings_FilenameTemplate_Hint}"
+                         AutomationProperties.Name="{x:Static p:Resources.Settings_FilenameTemplateLabel}"
+                         AutomationProperties.HelpText="{x:Static p:Resources.Settings_FilenameTemplate_Hint}" />
+            </StackPanel>
+
+            <!-- Toggles -->
+            <CheckBox Content="{x:Static p:Resources.Settings_RespectSnippingToolFolder}"
+                      IsChecked="{Binding RespectSnippingToolFolder, Mode=TwoWay}"
+                      Margin="0,16,0,4"
+                      AutomationProperties.Name="{x:Static p:Resources.Settings_RespectSnippingToolFolder}"
+                      AutomationProperties.HelpText="{x:Static p:Resources.Settings_RespectSnippingToolFolder_HelpText}" />
+
+            <CheckBox Content="{x:Static p:Resources.Settings_InterceptWinShiftS}"
+                      IsChecked="{Binding InterceptWinShiftS, Mode=TwoWay}"
+                      Margin="0,4"
+                      AutomationProperties.Name="{x:Static p:Resources.Settings_InterceptWinShiftS}"
+                      AutomationProperties.HelpText="{x:Static p:Resources.Settings_InterceptWinShiftS_HelpText}" />
+
+            <CheckBox Content="{x:Static p:Resources.Settings_TelemetryEnabled}"
+                      IsChecked="{Binding TelemetryEnabled, Mode=TwoWay}"
+                      Margin="0,4"
+                      AutomationProperties.Name="{x:Static p:Resources.Settings_TelemetryEnabled}"
+                      AutomationProperties.HelpText="{x:Static p:Resources.Settings_TelemetryEnabled_HelpText}" />
+
+            <!-- Status row -->
+            <Border BorderBrush="Gray" BorderThickness="1" Padding="8" Margin="0,24,0,0" CornerRadius="4">
+                <TextBlock Text="{Binding KeyboardHookStatusText}"
+                           AutomationProperties.LiveSetting="Polite"
+                           AutomationProperties.Name="{x:Static p:Resources.Settings_StatusRow_AutomationName}" />
+            </Border>
+
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                <Button Content="{x:Static p:Resources.Common_Save}"
+                        Command="{Binding SaveCommand}"
+                        Width="120" Margin="0,0,12,0"
+                        AutomationProperties.Name="{x:Static p:Resources.Common_Save}" />
+                <Button Content="{x:Static p:Resources.Common_ResetDefaults}"
+                        Command="{Binding ResetCommand}"
+                        Width="160"
+                        AutomationProperties.Name="{x:Static p:Resources.Common_ResetDefaults}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

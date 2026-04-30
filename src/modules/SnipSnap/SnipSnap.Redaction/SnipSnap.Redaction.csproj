@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <RootNamespace>SnipSnap.Redaction</RootNamespace>
+    <AssemblyName>SnipSnap.Redaction</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <!--
+      StyleCop noise suppression. Mirrors SnipSnap.Schema.csproj so source files
+      are byte-identical between the standalone path and the PowerToys-PR path
+      (KTD-8). We deliberately:
+        SA1101 — modern records don't need 'this.' prefixes
+        SA1200 — file-scoped namespaces with usings outside (idiomatic .NET 9)
+        SA1201/SA1202 — order driven by data shape, not visibility
+        SA1402 — colocated types per cohesion (one file per concern)
+        SA1413 — trailing commas optional
+        SA1633 — file headers covered via a project-wide stamp, not per-file XML
+        SA0001 — XML doc analyzer fires on internal-only types we don't doc
+        CA1303/CA2007 — not applicable for a sync, no-localized-string library
+        CA1031 — pipeline catch-all is intentional (KTD-5 fail-closed)
+        CA1310 — string comparisons explicit where intent matters; suppressed elsewhere
+        SA1024 — colon-spacing in records-with-positional-params occasionally trips
+        SA1614/SA1615/SA1623/SA1629/SA1642/SA1649 — XML doc minutiae
+    -->
+    <NoWarn>$(NoWarn);SA1101;SA1200;SA1201;SA1202;SA1204;SA1214;SA1308;SA1309;SA1402;SA1413;SA1633;SA0001;CA1303;CA2007;CA1031;CA1310;SA1024;SA1614;SA1615;SA1623;SA1629;SA1642;SA1649;SA1009</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="stylecop.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SnipSnap.UnitTests" />
+  </ItemGroup>
+
+</Project>

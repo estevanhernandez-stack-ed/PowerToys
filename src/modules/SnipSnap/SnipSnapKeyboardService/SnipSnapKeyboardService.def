@@ -1,0 +1,10 @@
+; SnipSnapKeyboardService — module-definition file.
+;
+; The cppwinrt build pipeline auto-generates the WinRT activation factory
+; exports (DllGetActivationFactory, DllCanUnloadNow, etc.) — we only declare
+; the LIBRARY name here so the linker emits a deterministic export table
+; that PowerToys' module conventions expect. Mirrors PowerAccentKeyboardService's
+; shape.
+LIBRARY "SnipSnapKeyboardService"
+
+EXPORTS

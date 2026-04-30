@@ -1,0 +1,51 @@
+// Copyright (c) 2026 Estevan Hernandez. Licensed under the MIT License.
+//
+// WinRT IDL for the SnipSnap low-level keyboard hook service. The runtimeclass
+// is consumed from C# (via Microsoft.Windows.CsWinRT source-gen) by
+// RealKeyboardHookBridge in SnipSnap.Capture, which adapts the WinRT event
+// shape to IKeyboardHookBridge so the rest of the pipeline stays test-friendly.
+//
+// Per spec.md > Components > SS-1.1 + Key Technical Decisions KTD-1 + KTD-4.
+// Precedent: microsoft/PowerToys PowerAccentKeyboardService/KeyboardListener.idl.
+
+namespace SnipSnap.KeyboardService
+{
+    [default_interface]
+    runtimeclass KeyboardHook
+    {
+        KeyboardHook();
+
+        // Fires synchronously when Win+Shift+S is detected. The subscriber must
+        // complete handling within the 5ms budget per Story 1.1 before the hook
+        // returns to CallNextHookEx. The hook does NOT consume the keystroke;
+        // Snipping Tool's overlay activates normally on its own subscription.
+        // The second arg is IInspectable (currently null) — kept as a forward
+        // compatibility seat in case a payload (timestamp, vk metadata) is
+        // added in v0.2 without breaking the ABI.
+        event Windows.Foundation.TypedEventHandler<KeyboardHook, IInspectable> HotkeyFired;
+
+        // Installs the SetWindowsHookEx WH_KEYBOARD_LL hook. Idempotent —
+        // calling Register on an already-registered instance is a no-op. If
+        // the OS denies the hook (UAC / secure desktop / policy), Register
+        // completes without throwing and IsRegistered remains false; the C#
+        // layer is expected to detect this and degrade to FileSystemWatcher-
+        // only mode (Story 1.1 edge case).
+        void Register();
+
+        // Releases the hook. Idempotent.
+        void Unregister();
+
+        // When false, the hook is installed but no-ops on Win+Shift+S. This
+        // is the settings-driven kill-switch that lets the pipeline degrade
+        // to FileSystemWatcher-only mode without uninstalling the hook (so
+        // toggling the setting back on is a single atomic write rather than
+        // a re-install). Default true.
+        Boolean InterceptWinShiftS;
+
+        // True iff the hook is currently installed (i.e., SetWindowsHookEx
+        // returned non-NULL). The C# layer reads this after Register() to
+        // decide whether to log a "hook denied — degraded mode" telemetry
+        // event.
+        Boolean IsRegistered { get; };
+    }
+}

@@ -1,0 +1,20 @@
+<!--
+  SnipSnap module subtree — runs AFTER the root Directory.Build.props.
+
+  The root Directory.Build.props adds StyleCop.Analyzers and
+  Microsoft.CodeAnalysis.NetAnalyzers as PackageReference items WITHOUT
+  Version attributes (because the root expects CPM). This subtree opted out
+  of CPM via its Directory.Packages.props sibling, so we now have to backfill
+  the Version attributes here.
+
+  Versions match the standalone-repo top-level Directory.Build.props (the
+  source of truth for the byte-identical csproj convention per KTD-8). When
+  this module lands upstream, this file gets deleted along with the subtree
+  Directory.Packages.props.
+-->
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj' and '$(_IsSkippedTestProject)' != 'true'">
+    <PackageReference Update="StyleCop.Analyzers" Version="1.2.0-beta.556" />
+    <PackageReference Update="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <RootNamespace>SnipSnap.Schema</RootNamespace>
+    <AssemblyName>SnipSnap.Schema</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <!--
+      StyleCop noise suppression. We deliberately:
+        SA1101 — modern records don't need 'this.' prefixes
+        SA1200 — file-scoped namespaces with usings outside (idiomatic .NET 9)
+        SA1201/SA1202 — order driven by data shape, not visibility
+        SA1402 — schema records colocated for cohesion (one file per schema concern)
+        SA1413 — trailing commas optional
+        SA1633 — file headers covered via a project-wide stamp, not per-file XML
+        SA0001 — XML doc analyzer fires on internal-only types we don't doc
+        CA1303/CA2007 — not applicable for a sync, no-localized-string library
+    -->
+    <NoWarn>$(NoWarn);SA1101;SA1200;SA1201;SA1202;SA1402;SA1413;SA1633;SA0001;CA1303;CA2007;CA1031;CA1310;SA1024;SA1614;SA1615;SA1623;SA1629;SA1642;SA1649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="stylecop.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SnipSnap.UnitTests" />
+  </ItemGroup>
+
+</Project>
